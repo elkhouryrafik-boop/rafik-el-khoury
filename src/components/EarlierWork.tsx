@@ -1,6 +1,6 @@
 import { SectionLabel } from "./SectionLabel";
 
-const items = [
+export const items = [
   {
     org: "Rafik El-Khoury & Partners — Consulting Engineers",
     role: "Graduate Urban Planner",
@@ -61,13 +61,71 @@ const items = [
   },
 ];
 
+
+export type EarlierItem = (typeof items)[number];
+
+/** One entry of earlier work or education. Used by the page and by the side panel. */
+export function EarlierCard({ item: it }: { item: EarlierItem }) {
+  return (
+    <article
+      className="flex flex-col p-6 md:p-8"
+      style={{ background: "var(--paper)" }}
+    >
+      <div
+        className="mb-4 flex items-baseline justify-between"
+        style={{
+          fontFamily: "var(--font-mono)",
+          fontSize: "var(--fs-micro)",
+          letterSpacing: "0.12em",
+          textTransform: "uppercase",
+          color: "var(--ink-3)",
+        }}
+      >
+        <span>{it.date}</span>
+        <span>{it.where}</span>
+      </div>
+      <h3
+        style={{
+          fontFamily: "var(--font-display)",
+          fontSize: "var(--fs-h3)",
+          lineHeight: 1.2,
+          letterSpacing: "-0.01em",
+          color: "var(--ink)",
+        }}
+      >
+        {it.org}
+      </h3>
+      <div
+        className="mt-1 mb-3"
+        style={{
+          fontFamily: "var(--font-body)",
+          fontStyle: "italic",
+          color: "var(--ink-2)",
+        }}
+      >
+        {it.role}
+      </div>
+      <ul className="space-y-2"
+        style={{ fontSize: "0.95rem", color: "var(--ink-2)", lineHeight: 1.5 }}
+      >
+        {it.bullets.map((b, j) => (
+          <li key={j} className="flex gap-2">
+            <span style={{ color: "var(--ink-3)" }}>—</span>
+            <span>{b}</span>
+          </li>
+        ))}
+      </ul>
+    </article>
+  );
+}
+
 export function EarlierWork() {
   return (
     <section
       id="earlier"
       className="mx-auto max-w-[1440px] px-6 py-24 md:px-10 md:py-32 lg:px-14"
     >
-      <SectionLabel number="03">Earlier work</SectionLabel>
+      <SectionLabel number="04">Earlier work</SectionLabel>
 
       <h2
         className="mt-6 mb-12 max-w-[20ch]"
@@ -85,56 +143,7 @@ export function EarlierWork() {
         style={{ background: "var(--rule)" }}
       >
         {items.map((it, i) => (
-          <article
-            key={i}
-            className="flex flex-col p-6 md:p-8"
-            style={{ background: "var(--paper)" }}
-          >
-            <div
-              className="mb-4 flex items-baseline justify-between"
-              style={{
-                fontFamily: "var(--font-mono)",
-                fontSize: "var(--fs-micro)",
-                letterSpacing: "0.12em",
-                textTransform: "uppercase",
-                color: "var(--ink-3)",
-              }}
-            >
-              <span>{it.date}</span>
-              <span>{it.where}</span>
-            </div>
-            <h3
-              style={{
-                fontFamily: "var(--font-display)",
-                fontSize: "var(--fs-h3)",
-                lineHeight: 1.2,
-                letterSpacing: "-0.01em",
-                color: "var(--ink)",
-              }}
-            >
-              {it.org}
-            </h3>
-            <div
-              className="mt-1 mb-3"
-              style={{
-                fontFamily: "var(--font-body)",
-                fontStyle: "italic",
-                color: "var(--ink-2)",
-              }}
-            >
-              {it.role}
-            </div>
-            <ul className="space-y-2"
-              style={{ fontSize: "0.95rem", color: "var(--ink-2)", lineHeight: 1.5 }}
-            >
-              {it.bullets.map((b, j) => (
-                <li key={j} className="flex gap-2">
-                  <span style={{ color: "var(--ink-3)" }}>—</span>
-                  <span>{b}</span>
-                </li>
-              ))}
-            </ul>
-          </article>
+          <EarlierCard key={i} item={it} />
         ))}
       </div>
     </section>

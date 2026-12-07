@@ -4,10 +4,11 @@ import { useEffect, useState } from "react";
 import { Monogram } from "./Monogram";
 
 const sections = [
-  { id: "work", label: "Work" },
-  { id: "about", label: "About" },
-  { id: "earlier", label: "Earlier" },
-  { id: "contact", label: "Contact" },
+  { id: "about", label: "About", short: "About" },
+  { id: "work", label: "Work", short: "Work" },
+  { id: "publications", label: "Publications", short: "Repos" },
+  { id: "earlier", label: "Earlier", short: "Earlier" },
+  { id: "contact", label: "Contact", short: "Contact" },
 ];
 
 export function Nav() {
@@ -119,7 +120,7 @@ export function Nav() {
           textTransform: "uppercase",
         }}
       >
-        <ul className="grid grid-cols-4">
+        <ul className="grid grid-cols-5">
           {sections.map((s, i) => {
             const active = activeId === s.id;
             return (
@@ -134,7 +135,7 @@ export function Nav() {
                   }}
                 >
                   <span style={{ color: "var(--ink-3)" }}>0{i + 1}</span>
-                  <span>{s.label}</span>
+                  <span>{s.short}</span>
                 </a>
               </li>
             );

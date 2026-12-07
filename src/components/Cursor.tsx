@@ -1,18 +1,20 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+
+const subscribeNone = () => () => {};
+const cursorWanted = () =>
+  !window.matchMedia("(pointer: coarse)").matches &&
+  !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export function Cursor() {
   const ref = useRef<HTMLDivElement>(null);
   const [hovering, setHovering] = useState(false);
-  const [enabled, setEnabled] = useState(true);
+  // Server and first client render assume a pointer; the real answer is read after hydration.
+  const enabled = useSyncExternalStore(subscribeNone, cursorWanted, () => true);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    const isCoarse = window.matchMedia("(pointer: coarse)").matches;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (isCoarse || reduced) {
-      setEnabled(false);
+    if (!enabled) {
       document.body.style.cursor = "auto";
       return;
     }
@@ -49,7 +51,7 @@ export function Cursor() {
       window.removeEventListener("mousemove", onMove);
       cancelAnimationFrame(raf);
     };
-  }, []);
+  }, [enabled]);
 
   if (!enabled) return null;
 

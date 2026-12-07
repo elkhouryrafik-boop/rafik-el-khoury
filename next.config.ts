@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   output: "export",
   // Trailing slash for cleaner CF Pages URL handling.
   trailingSlash: true,
+  // Optional: build somewhere else (for example when another process is serving `out`). Unset = defaults.
+  ...(process.env.NEXT_DIST_DIR ? { distDir: process.env.NEXT_DIST_DIR } : {}),
   // next/image is unused on this site; disable optimizer so static export works.
   images: { unoptimized: true },
   // Hide the dev-only Next.js indicator that overlaps the mobile bottom nav.

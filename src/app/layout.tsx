@@ -40,6 +40,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${newsreader.variable} ${geistMono.variable} ${archivoBlack.variable}`}
     >
       <body className="min-h-dvh">

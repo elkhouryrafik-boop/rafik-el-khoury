@@ -58,7 +58,7 @@ export function ProjectCard({ project }: { project: Project }) {
   const gridOffset = leadImage ? 1 : 0;
 
   return (
-    <article className="grid grid-cols-12 gap-6 border-t py-12 lg:gap-10" style={{ borderColor: "var(--rule)" }}>
+    <article id={`project-${project.id}`} className="grid grid-cols-12 gap-6 border-t py-12 lg:gap-10" style={{ borderColor: "var(--rule)", scrollMarginTop: 88 }}>
       {/* Text column */}
       <div className="col-span-12 flex flex-col lg:col-span-5">
         <div className="flex items-baseline justify-between gap-4" style={{ ...mono, color: "var(--ink-3)" }}>

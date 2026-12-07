@@ -3,7 +3,7 @@ export type Metric = { value: string; label: string };
 export type Project = {
   id: string;
   number: string;
-  group: "relk" | "iaac";
+  group: "relk" | "iaac" | "public";
   name: string;
   shortName: string;
   date: string;
@@ -74,7 +74,7 @@ export const projects: Project[] = [
     status: "In use",
     diagram: "revit",
     images: [],
-    links: [{ label: "GitHub", href: GITHUB }],
+    links: [{ label: "GitHub", href: `${GITHUB}/revit-mcp-hardened` }],
   },
   {
     id: "render-app",
@@ -87,8 +87,8 @@ export const projects: Project[] = [
     problem:
       "Architects need client-ready renders from sketches, massing and plans, without losing the building they drew.",
     metrics: [
-      { value: "18", label: "render tasks, sketch to masterplan" },
-      { value: "302", label: "tests passing" },
+      { value: "14", label: "render tasks, 12 on, 2 experimental" },
+      { value: "633", label: "tests passed in the public edition" },
       { value: "27 MB", label: "real SketchUp site model tested" },
     ],
     stack: ["Python", "fal.ai FLUX", "ControlNet (depth)", "React", "Docker"],
@@ -99,7 +99,7 @@ export const projects: Project[] = [
       { src: "/assets/render-app/aerial-render.webp", caption: "Aerial view task" },
       { src: "/assets/render-app/interior-render.webp", caption: "Interior task" },
     ],
-    links: [],
+    links: [{ label: "GitHub", href: `${GITHUB}/render-studio` }],
   },
   {
     id: "cgate",
@@ -112,15 +112,15 @@ export const projects: Project[] = [
     problem:
       "Integrity clauses in procurement tenders are easy to miss and costly to get wrong.",
     metrics: [
-      { value: "381", label: "automated tests" },
+      { value: "396", label: "tests passed, 2 skipped" },
       { value: "15", label: "checklist items, quotes grounded verbatim" },
       { value: "0", label: "LLM calls in the review path" },
     ],
     stack: ["Python", "PyMuPDF", "python-docx", "SQLite ledger", "FastAPI", "Local LLM (drafting only)"],
-    status: "Built · internal",
+    status: "Public edition · synthetic data",
     diagram: "cgate",
     images: [],
-    links: [],
+    links: [{ label: "GitHub", href: `${GITHUB}/cgate` }],
   },
   {
     id: "timesheets",
@@ -180,8 +180,8 @@ export const projects: Project[] = [
       "Festival crowds stand on bare concrete in peak heat. Where should a limited amount of shade go?",
     metrics: [
       { value: "6 m", label: "grid of heat × crowd density" },
-      { value: "~1,080 m²", label: "shade from 30 reclaimed sails" },
-      { value: "4", label: "person team; I led the code" },
+      { value: "4.8 °C", label: "mean UTCI reduction at full coverage (gate: 4 °C, 70 %)" },
+      { value: "22", label: "material sources across a 30 km span" },
     ],
     stack: ["Python", "infrared.city UTCI", "JuPedSim", "Integer programming", "Mapbox GL", "Claude"],
     status: "Active",
@@ -191,7 +191,7 @@ export const projects: Project[] = [
       { src: "/assets/festcool/slide-jupedsim.png", caption: "Crowd model feeding shade placement" },
       { src: "/assets/festcool/slide-design1.png", caption: "Design 1: 30 reclaimed sails" },
     ],
-    links: [{ label: "GitHub", href: GITHUB }],
+    links: [{ label: "GitHub", href: `${GITHUB}/ushade` }],
   },
   {
     id: "archai",
@@ -204,11 +204,11 @@ export const projects: Project[] = [
     problem:
       "Checking a massing model against zoning rules is slow, manual, and hard to audit.",
     metrics: [
-      { value: "41", label: "checks on a 10,880 m² test site" },
-      { value: "19 / 22", label: "pass / fail, each citing its rule" },
-      { value: "0", label: "missing or unsupported metrics" },
+      { value: "20", label: "checks on a test site of about 9,600 m²" },
+      { value: "8 / 2", label: "pass / fail, each citing its rule" },
+      { value: "92", label: "tests passed" },
     ],
-    stack: ["C# / RhinoCommon", "Python", "ChromaDB", "GPT-4o-mini", "OpenStreetMap"],
+    stack: ["C# / RhinoCommon", "Python", "ChromaDB", "OpenStreetMap"],
     status: "Shipped",
     scene: "archai",
     sizzleSrc: "/videos/sizzle-archai.mp4",
@@ -221,7 +221,7 @@ export const projects: Project[] = [
     ],
     links: [
       { label: "Sample report (PDF)", href: "/reports/archai-compliance-report.pdf" },
-      { label: "GitHub", href: GITHUB },
+      { label: "GitHub", href: `${GITHUB}/archai-compliance` },
     ],
   },
   {
@@ -247,7 +247,49 @@ export const projects: Project[] = [
       { src: "/assets/gigai/process-rfi.png", caption: "An RFI turned into a costed proposal" },
       { src: "/assets/gigai/rfi-approval.png", caption: "PM approval card" },
     ],
-    links: [{ label: "GitHub", href: GITHUB }],
+    links: [],
+  },
+
+  // ─── Public editions (cleaned, synthetic data) ──────────────────
+  {
+    id: "field-report-pipeline",
+    number: "10",
+    group: "public",
+    name: "Field report pipeline",
+    shortName: "Field reports",
+    date: "2026",
+    tagline: "WhatsApp field export to Word report · public edition",
+    problem:
+      "Turns a WhatsApp field export (chat text, photos, voice notes, location pins) into a Word report and a reviewer sheet, on a CPU, with no API key.",
+    metrics: [
+      { value: "10", label: "pipeline stages, run by one command" },
+      { value: "324", label: "tests passed, 1 skipped" },
+      { value: "0.90", label: "word recall on 8 scripted voice notes" },
+    ],
+    stack: ["Python", "faster-whisper", "python-docx", "openpyxl", "Pillow"],
+    status: "Public · synthetic demo data",
+    images: [],
+    links: [{ label: "GitHub", href: `${GITHUB}/field-report-pipeline` }],
+  },
+  {
+    id: "microclimate-studio",
+    number: "11",
+    group: "public",
+    name: "Microclimate Studio",
+    shortName: "Microclimate",
+    date: "2026",
+    tagline: "IFC model to microclimate maps · public edition",
+    problem:
+      "Upload an IFC model, run any of eight microclimate analyses on it, and read the results as heatmaps, KPIs and histograms, without writing SDK code.",
+    metrics: [
+      { value: "8", label: "microclimate analyses from one IFC model" },
+      { value: "95", label: "tests passed" },
+      { value: "5", label: "public TMYx reference weather stations" },
+    ],
+    stack: ["Python", "FastAPI", "IfcOpenShell", "Infrared City SDK", "React", "deck.gl"],
+    status: "Public · synthetic demo data",
+    images: [],
+    links: [{ label: "GitHub", href: `${GITHUB}/microclimate-studio` }],
   },
 ];
 

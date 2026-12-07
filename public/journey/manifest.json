@@ -1,0 +1,132 @@
+{
+  "version": 2,
+  "aspect": [
+    16,
+    9
+  ],
+  "widths": [
+    960,
+    1600
+  ],
+  "frameExt": "webp",
+  "frameDigits": 4,
+  "frameStart": 1,
+  "chapters": [
+    {
+      "id": "stop0-arrival",
+      "stop": 0,
+      "dive": [
+        0.42,
+        0.82
+      ],
+      "parts": [
+        {
+          "folder": "real/arrival",
+          "frames": 130
+        }
+      ]
+    },
+    {
+      "id": "stop1-corniche",
+      "stop": 1,
+      "dive": [
+        0.28,
+        0.72
+      ],
+      "parts": [
+        {
+          "folder": "real/corniche-a",
+          "frames": 65
+        },
+        {
+          "folder": "real/corniche-b",
+          "frames": 65
+        }
+      ]
+    },
+    {
+      "id": "stop2-heritage",
+      "stop": 2,
+      "dive": [
+        0.28,
+        0.72
+      ],
+      "parts": [
+        {
+          "folder": "real/heritage",
+          "frames": 130
+        }
+      ]
+    },
+    {
+      "id": "stop3-rail",
+      "stop": 3,
+      "dive": [
+        0.28,
+        0.72
+      ],
+      "parts": [
+        {
+          "folder": "real/rail",
+          "frames": 130
+        }
+      ]
+    },
+    {
+      "id": "stop4-building",
+      "stop": 4,
+      "dive": [
+        0.28,
+        0.72
+      ],
+      "parts": [
+        {
+          "folder": "real/building",
+          "frames": 130
+        }
+      ]
+    },
+    {
+      "id": "stop5-pines",
+      "stop": 5,
+      "dive": [
+        0.28,
+        0.72
+      ],
+      "parts": [
+        {
+          "folder": "real/pines",
+          "frames": 130
+        }
+      ]
+    },
+    {
+      "id": "stop6-site",
+      "stop": 6,
+      "dive": [
+        0.28,
+        0.72
+      ],
+      "parts": [
+        {
+          "folder": "real/site",
+          "frames": 130
+        }
+      ]
+    },
+    {
+      "id": "stop7-dusk",
+      "stop": 7,
+      "dive": [
+        0.25,
+        0.62
+      ],
+      "parts": [
+        {
+          "folder": "real/dusk",
+          "frames": 130
+        }
+      ]
+    }
+  ]
+}

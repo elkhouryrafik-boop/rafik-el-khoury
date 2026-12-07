@@ -56,3 +56,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# internal working notes: kept on disk, not published
+HANDOFF.md
+docs/PRODUCT.md
+docs/AUDIT.md
+docs/archai-source-frames/
+docs/cv-draft/
+docs/journey/CONTENT-UPDATE.md
+/dist-verify/
+docs/journey/style-studies/

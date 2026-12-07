@@ -24,10 +24,11 @@ function GroupHeader({ title, meta }: { title: string; meta: string }) {
 export function Work() {
   const relk = projects.filter((p) => p.group === "relk");
   const iaac = projects.filter((p) => p.group === "iaac");
+  const editions = projects.filter((p) => p.group === "public");
 
   return (
     <section id="work" className="mx-auto max-w-[1440px] px-6 py-24 md:px-10 md:py-32 lg:px-14">
-      <SectionLabel number="01">Work</SectionLabel>
+      <SectionLabel number="02">Work</SectionLabel>
       <h2
         className="mt-6 max-w-[20ch]"
         style={{
@@ -93,6 +94,13 @@ export function Work() {
       <GroupHeader title="At IAAC + EADA · AI for Architecture & Business Innovation" meta="2025 – 2026" />
       <div>
         {iaac.map((p) => (
+          <ProjectCard key={p.id} project={p} />
+        ))}
+      </div>
+
+      <GroupHeader title="Public editions · cleaned, synthetic data" meta="Open source on GitHub" />
+      <div>
+        {editions.map((p) => (
           <ProjectCard key={p.id} project={p} />
         ))}
       </div>

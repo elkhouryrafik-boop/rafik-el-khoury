@@ -57,6 +57,8 @@
 }
 
 html {
+  /* Keep the layout width constant when the page scroll is locked (side panel open). */
+  scrollbar-gutter: stable;
   background: var(--paper);
   color: var(--ink);
   scroll-padding-top: 88px;

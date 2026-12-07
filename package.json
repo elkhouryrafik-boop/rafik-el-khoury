@@ -12,7 +12,9 @@
     "remotion:render:intro": "remotion render remotion/index.tsx intro-reel public/videos/intro-reel.mp4",
     "remotion:render:ng": "remotion render remotion/index.tsx sizzle-naturegooddest public/videos/sizzle-naturegooddest.mp4",
     "remotion:render:gigai": "remotion render remotion/index.tsx sizzle-gigai public/videos/sizzle-gigai.mp4",
-    "remotion:render:archai": "remotion render remotion/index.tsx sizzle-archai public/videos/sizzle-archai.mp4"
+    "remotion:render:archai": "remotion render remotion/index.tsx sizzle-archai public/videos/sizzle-archai.mp4",
+    "predev": "node scripts/copy-maplibre-worker.mjs",
+    "prebuild": "node scripts/copy-maplibre-worker.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
@@ -22,6 +24,7 @@
     "@remotion/player": "^4.0.465",
     "gsap": "^3.15.0",
     "lenis": "^1.3.23",
+    "maplibre-gl": "^6.21.0",
     "next": "16.2.6",
     "react": "19.2.4",
     "react-dom": "19.2.4",

@@ -40,7 +40,7 @@ export function Contact() {
       id="contact"
       className="mx-auto max-w-[1440px] px-6 py-24 md:px-10 md:py-32 lg:px-14"
     >
-      <SectionLabel number="04">Contact</SectionLabel>
+      <SectionLabel number="05">Contact</SectionLabel>
 
       <h2
         className="mt-6 mb-8 max-w-[20ch]"
